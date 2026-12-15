@@ -20,7 +20,7 @@ read -p "Port: " PORT
 PORT=$(echo "$PORT" | xargs)
 [ -n "$PORT" ] || exit 1
 
-# Nowhere 3.0: Shared Key must be exactly 32 lowercase hexadecimal characters
+# Nowhere 3.x: Shared Key must be exactly 32 lowercase hexadecimal characters
 KEY=$(openssl rand -hex 16)
 
 progress() {
@@ -70,8 +70,8 @@ chmod 600 $CERT_DIR/*.pem
 echo -ne "\033[2K"
 
 progress 5 "Creating service"
-# Nowhere 3.0 (NW3): compact endpoint *:$PORT for both TLS and QUIC
-# morph=1 is default; tls=2 with supplied certs
+# Nowhere 3.6+: morph=1 (default), grade=core, cipher=aes
+# tls=2 with supplied certs
 cmd="portal://${KEY}@*:${PORT}?tls=2&crt=${CERT_DIR}/fullchain.pem&key=${CERT_DIR}/key.pem&morph=1"
 cat > $UNIT <<EOF
 [Unit]
@@ -103,13 +103,13 @@ if ! systemctl is-active --quiet $SVC; then
 fi
 
 echo
-echo -e "${GREEN}=== Nowhere 3.0 Portal Ready ===${NC}"
+echo -e "${GREEN}=== Nowhere 3.6+ Portal Ready ===${NC}"
 echo
 echo -e "${CYAN}Shared Key:${NC} ${KEY}"
 echo
-echo -e "${GREEN}Anywhere / share links (morph=1 default):${NC}"
-echo -e "${GREEN}TCP:${NC} nowhere://${KEY}@${DOMAIN}:${PORT}?net=tcp&morph=1#Nowhere"
-echo -e "${GREEN}UDP:${NC} nowhere://${KEY}@${DOMAIN}:${PORT}?net=udp&morph=1#Nowhere"
+echo -e "${GREEN}Anywhere / share links (v3.6+ defaults: grade=core cipher=aes):${NC}"
+echo -e "${GREEN}TCP:${NC} nowhere://${KEY}@${DOMAIN}:${PORT}?net=tcp&morph=1&grade=core&cipher=aes#Nowhere"
+echo -e "${GREEN}UDP:${NC} nowhere://${KEY}@${DOMAIN}:${PORT}?net=udp&morph=1&grade=core&cipher=aes#Nowhere"
 echo
 echo -e "${CYAN}Native Vector example (TCP):${NC}"
 echo -e "vector://${KEY}@${DOMAIN}/tcp:${PORT}?in=127.0.0.1:1080"
