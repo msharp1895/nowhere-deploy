@@ -6,17 +6,14 @@
 
 当前默认 Morph 设置：`morph=1&grade=core&cipher=aes`。
 
-## 安装
+## 安装 / 更新 / 卸载
 
 ```bash
+# 安装
 curl -fsSL -o /tmp/install.sh "https://raw.githubusercontent.com/msharp1895/nowhere-deploy/main/install.sh?$(date +%s)" && sudo bash /tmp/install.sh
 
-## 更新
-
-```bash
+# 更新
 curl -fsSL -o /tmp/update.sh "https://raw.githubusercontent.com/msharp1895/nowhere-deploy/main/update.sh?$(date +%s)" && sudo bash /tmp/update.sh
 
-## 卸载
-
-```bash
+# 卸载
 curl -fsSL -o /tmp/uninstall.sh "https://raw.githubusercontent.com/msharp1895/nowhere-deploy/main/uninstall.sh?$(date +%s)" && sudo bash /tmp/uninstall.sh
