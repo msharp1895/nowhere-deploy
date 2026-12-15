@@ -24,6 +24,7 @@ rm -rf $tmp
 systemctl restart nowhere 2>/dev/null || true
 echo "Updated to $ver"
 echo
-echo "Note: Nowhere 3.0 is wire-incompatible with 2.x."
-echo "If the service fails to start, re-run the install script or update the portal:// URL in /etc/systemd/system/nowhere.service"
-echo "to use 32-char hex key and the new endpoint format (e.g. portal://KEY@*:PORT?tls=2&...)."
+echo "Note: Nowhere 3.6+ uses Morph defaults grade=core + cipher=aes."
+echo "UDP protocol changed at v3.6.0 (upgrade both ends together for UDP)."
+echo "If the service fails to start, check journalctl -u nowhere or re-run install.sh."
+echo
